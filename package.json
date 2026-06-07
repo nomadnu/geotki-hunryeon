@@ -1,0 +1,21 @@
+{
+  "name": "geotki-hunryeon",
+  "version": "1.0.0",
+  "private": true,
+  "description": "우울증 회복 다이어리 - 감사일기, 복용약 기록, HADS 자가점검, 증상 기록, 회복 루틴",
+  "type": "module",
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,client -c blue,magenta \"npm:dev:server\" \"npm:dev:client\"",
+    "dev:server": "npm --workspace server run dev",
+    "dev:client": "npm --workspace client run dev",
+    "build": "npm --workspace client run build",
+    "start": "npm --workspace server run start"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}
